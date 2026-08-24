@@ -1,0 +1,275 @@
+﻿@{
+    ViewData["Title"] = "OceanSand - Học tiếng Anh";
+    Layout = "_Layout";
+}
+
+<div id="app-container" class="welcome-page ocean-app" style="background-image: url('/images/background-ngay-3d.png'); transition: background-image 0.5s ease-in-out;">
+
+    <div class="depth-layer dunes"></div>
+    <div class="depth-layer sea-glow"></div>
+
+    <nav class="welcome-nav">
+        <button class="welcome-brand" id="btn-logo-home">
+            <span>🐪</span>
+            <b>Ocean<span>Sand</span></b>
+        </button>
+        <div class="welcome-actions">
+            <button class="home-ai-button" data-i18n="aiHelp">✨ AI hỗ trợ</button>
+            <button class="hotline-button" data-i18n="hotline">☎ Hotline</button>
+            <button class="help-link" data-i18n="help">⛑ Trợ giúp</button>
+            <button id="lang-toggle" class="language-switch">🇻🇳 VN</button>
+            <button id="theme-toggle" class="day-switch">🌙 Chế độ tối</button>
+            <button class="nav-login" id="btn-nav-login" data-i18n="login">Đăng nhập</button>
+        </div>
+    </nav>
+
+    <div id="welcome-content" class="welcome-content">
+
+        <!-- ================= MÀN HÌNH CHÍNH ================= -->
+        <div id="main-view-content">
+            <div class="story-chip" data-i18n="chip">✨ Học tiếng Anh cùng Camel</div>
+
+            <h1 data-i18n="headline">Biến mỗi từ mới<br />thành một <em>cuộc phiêu lưu.</em></h1>
+
+            <p class="welcome-copy" data-i18n="desc">
+                OceanSand là thế giới học tập đầy nắng, cát và những người bạn nhỏ. Khám phá, nghe, nói, đọc và viết theo cách vui nhất!
+            </p>
+
+            <div class="cta-row">
+                <button class="join-button" id="btn-main-register">
+                    <span data-i18n="createAccountBtn">Tạo tài khoản miễn phí</span>
+                    <span style="margin-left: 12px; font-size: 21px;">→</span>
+                </button>
+                <button class="signin-quiet" id="btn-already-account" data-i18n="haveAccount">Mình đã có tài khoản</button>
+            </div>
+
+            <div class="trust-row">
+                <span data-i18n="safeKids">✓ An toàn cho bé</span>
+                <i></i>
+                <span data-i18n="withParents">✓ Đồng hành cùng phụ huynh</span>
+            </div>
+
+            <div class="home-characters hidden md:block">
+                <div class="character-card-mini star">⭐<span>Sao Biển</span></div>
+                <div class="character-card-mini camel">🐪<span>Camel</span></div>
+                <div class="character-card-mini shell">🐚<span>Vỏ Sò</span></div>
+                <div class="sparkle sparkle-a">✨</div>
+                <div class="sparkle sparkle-b">✨</div>
+                <div class="sparkle sparkle-c">✨</div>
+            </div>
+        </div>
+
+        <!-- ================= FORM ĐĂNG NHẬP ================= -->
+        <div id="login-form-view" class="auth-25d-card" style="display: none;">
+            <button class="back-home btn-back-home" data-i18n="back">← Quay lại</button>
+            <div class="auth-camel">🐪<span>👋</span></div>
+
+            <div class="eyebrow" style="margin-top: 15px;" data-i18n="niceToSeeYou">RẤT VUI GẶP LẠI BẠN</div>
+            <h2 data-i18n="welcomeBack">Chào mừng trở lại!</h2>
+            <p data-i18n="loginSub">Đăng nhập để tiếp tục hành trình cùng Camel.</p>
+
+            <form onsubmit="event.preventDefault();">
+                <label data-i18n="emailLabel">Email hoặc tên đăng nhập</label>
+                <input type="text" placeholder="ten@example.com" data-i18n-placeholder="emailPlaceholder" />
+
+                <label data-i18n="passwordLabel">Mật khẩu</label>
+                <input type="password" placeholder="Từ 8 ký tự trở lên" data-i18n-placeholder="passwordPlaceholder" />
+
+                <button type="submit" class="auth-submit">
+                    <span data-i18n="enterOceanSand" style="margin: 0;">Vào OceanSand</span>
+                    <span style="font-size: 21px; margin-left: 8px;">→</span>
+                </button>
+            </form>
+
+            <button class="forgot-link" data-i18n="forgotPassword">Quên mật khẩu?</button>
+            <div class="auth-divider" data-i18n="or">hoặc</div>
+            <button class="switch-auth" id="btn-switch-register" data-i18n="noAccount">Chưa có tài khoản? Đăng ký miễn phí</button>
+        </div>
+
+        <!-- ================= FORM ĐĂNG KÝ (CẬP NHẬT MỚI) ================= -->
+        <div id="register-form-view" class="auth-25d-card" style="display: none;">
+            <button class="back-home btn-back-home" data-i18n="back">← Quay lại</button>
+            <div class="auth-camel">🐪<span>👋</span></div>
+
+            <div class="eyebrow" style="margin-top: 15px;" data-i18n="newJourney">HÀNH TRÌNH MỚI</div>
+            <h2 data-i18n="createAccountTitle">Tạo tài khoản</h2>
+            <p data-i18n="registerSubNew">Phụ huynh tạo tài khoản, bé bắt đầu khám phá.</p>
+
+            <form onsubmit="event.preventDefault();">
+                <!-- Họ tên phụ huynh -->
+                <label data-i18n="parentNameLabel">Họ tên phụ huynh</label>
+                <input type="text" placeholder="Ví dụ: Nguyễn Minh" data-i18n-placeholder="parentNamePlaceholder" />
+
+                <!-- Email hoặc tên đăng nhập -->
+                <label data-i18n="emailLabel">Email hoặc tên đăng nhập</label>
+                <input type="text" placeholder="ten@example.com" data-i18n-placeholder="emailPlaceholder" />
+
+                <!-- Mật khẩu -->
+                <label data-i18n="passwordLabel">Mật khẩu</label>
+                <input type="password" placeholder="Từ 8 ký tự trở lên" data-i18n-placeholder="passwordPlaceholder" />
+
+                <button type="submit" class="auth-submit">
+                    <span data-i18n="createAndStart" style="margin: 0;">Tạo tài khoản & bắt đầu</span>
+                    <span style="font-size: 21px; margin-left: 8px;">→</span>
+                </button>
+            </form>
+
+            <div class="auth-divider" data-i18n="or">hoặc</div>
+            <button class="switch-auth" id="btn-switch-login" data-i18n="alreadyHaveAccount">Đã có tài khoản? Đăng nhập</button>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="home-footer hidden md:flex">
+        <span data-i18n="footerLeft">🌊 Bài học nhỏ - niềm vui lớn</span>
+        <span>☎ Hotline: 1900 1234</span>
+        <span>© 2026 OceanSand</span>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        // XỬ LÝ CHUYỂN ĐỔI GIỮA CÁC MÀN HÌNH 
+        const mainView = document.getElementById('main-view-content');
+        const loginView = document.getElementById('login-form-view');
+        const registerView = document.getElementById('register-form-view');
+        const welcomeContent = document.getElementById('welcome-content');
+
+        function showView(viewToShow) {
+            mainView.style.display = 'none';
+            loginView.style.display = 'none';
+            registerView.style.display = 'none';
+
+            if (viewToShow === mainView) {
+                welcomeContent.classList.remove('show-form');
+            } else {
+                welcomeContent.classList.add('show-form');
+            }
+            viewToShow.style.display = 'block';
+        }
+
+        document.getElementById('btn-nav-login').addEventListener('click', () => showView(loginView));
+        document.getElementById('btn-already-account').addEventListener('click', () => showView(loginView));
+        document.getElementById('btn-switch-login').addEventListener('click', () => showView(loginView));
+
+        document.getElementById('btn-main-register').addEventListener('click', () => showView(registerView));
+        document.getElementById('btn-switch-register').addEventListener('click', () => showView(registerView));
+
+        document.querySelectorAll('.btn-back-home').forEach(btn => {
+            btn.addEventListener('click', () => showView(mainView));
+        });
+        document.getElementById('btn-logo-home').addEventListener('click', () => showView(mainView));
+
+
+        // XỬ LÝ CHẾ ĐỘ NGÀY/ĐÊM =================
+        const themeToggle = document.getElementById('theme-toggle');
+        const appContainer = document.getElementById('app-container');
+        let isNightMode = false;
+
+        themeToggle.addEventListener('click', () => {
+            isNightMode = !isNightMode;
+            if (isNightMode) {
+                appContainer.classList.add('night');
+                appContainer.style.backgroundImage = "url('/images/background-dem-3d.png')";
+                themeToggle.innerHTML = currentLang === 'vi' ? "☀️ Chế độ sáng" : "☀️ Light mode";
+            } else {
+                appContainer.classList.remove('night');
+                appContainer.style.backgroundImage = "url('/images/background-ngay-3d.png')";
+                themeToggle.innerHTML = currentLang === 'vi' ? "🌙 Chế độ tối" : "🌙 Dark mode";
+            }
+        });
+
+
+        // ================= 3. XỬ LÝ CHUYỂN ĐỔI NGÔN NGỮ =================
+        const langToggle = document.getElementById('lang-toggle');
+        let currentLang = 'vi';
+
+        const translations = {
+            vi: {
+                // Chung
+                aiHelp: "✨ AI hỗ trợ", hotline: "☎ Hotline", help: "⛑ Trợ giúp", login: "Đăng nhập",
+                chip: "✨ Học tiếng Anh cùng Camel",
+                headline: "Biến mỗi từ mới<br/>thành một <em>cuộc phiêu lưu.</em>",
+                desc: "OceanSand là thế giới học tập đầy nắng, cát và những người bạn nhỏ. Khám phá, nghe, nói, đọc và viết theo cách vui nhất!",
+                createAccountBtn: "Tạo tài khoản miễn phí", haveAccount: "Mình đã có tài khoản",
+                safeKids: "✓ An toàn cho bé", withParents: "✓ Đồng hành cùng phụ huynh",
+                footerLeft: "🌊 Bài học nhỏ - niềm vui lớn",
+                themeDark: "🌙 Chế độ tối", themeLight: "☀️ Chế độ sáng",
+                back: "← Quay lại", or: "hoặc",
+                passwordLabel: "Mật khẩu", passwordPlaceholder: "Từ 8 ký tự trở lên",
+                emailLabel: "Email hoặc tên đăng nhập", emailPlaceholder: "ten@example.com",
+
+                // Form Login
+                niceToSeeYou: "RẤT VUI GẶP LẠI BẠN", welcomeBack: "Chào mừng trở lại!",
+                loginSub: "Đăng nhập để tiếp tục hành trình cùng Camel.",
+                enterOceanSand: "Vào OceanSand", forgotPassword: "Quên mật khẩu?",
+                noAccount: "Chưa có tài khoản? Đăng ký miễn phí",
+
+                // Form Register 
+                newJourney: "HÀNH TRÌNH MỚI",
+                createAccountTitle: "Tạo tài khoản",
+                registerSubNew: "Phụ huynh tạo tài khoản, bé bắt đầu khám phá.",
+                parentNameLabel: "Họ tên phụ huynh",
+                parentNamePlaceholder: "Ví dụ: Nguyễn Minh",
+                createAndStart: "Tạo tài khoản & bắt đầu",
+                alreadyHaveAccount: "Đã có tài khoản? Đăng nhập"
+            },
+            en: {
+                // Chung
+                aiHelp: "✨ AI help", hotline: "☎ Hotline", help: "⛑ Help", login: "Login",
+                chip: "✨ Learn English with Camel",
+                headline: "Turn every new word<br/>into an <em>adventure.</em>",
+                desc: "OceanSand is a sunny world of learning, sand, and friendly little companions. Discover, listen, speak, read and write through play!",
+                createAccountBtn: "Create a free account", haveAccount: "I already have an account",
+                safeKids: "✓ Safe for kids", withParents: "✓ Made with parents",
+                footerLeft: "🌊 Small lessons - big fun",
+                themeDark: "🌙 Dark mode", themeLight: "☀️ Light mode",
+                back: "← Back", or: "or",
+                passwordLabel: "Password", passwordPlaceholder: "8 characters or more",
+                emailLabel: "Email or username", emailPlaceholder: "name@example.com",
+
+                // Form Login
+                niceToSeeYou: "NICE TO SEE YOU AGAIN", welcomeBack: "Welcome back!",
+                loginSub: "Log in to continue your journey with Camel.",
+                enterOceanSand: "Enter OceanSand", forgotPassword: "Forgot password?",
+                noAccount: "Don't have an account? Sign up for free",
+
+                // Form Register 
+                newJourney: "NEW JOURNEY",
+                createAccountTitle: "Create account",
+                registerSubNew: "Parents create an account, kids start exploring.",
+                parentNameLabel: "Parent's full name",
+                parentNamePlaceholder: "E.g: John Doe",
+                createAndStart: "Create account & start",
+                alreadyHaveAccount: "Already have an account? Log in"
+            }
+        };
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            langToggle.innerHTML = currentLang === 'vi' ? "🇻🇳 VN" : "🇬🇧 EN";
+
+            if (isNightMode) {
+                themeToggle.innerHTML = translations[currentLang].themeLight;
+            } else {
+                themeToggle.innerHTML = translations[currentLang].themeDark;
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(elem => {
+                const key = elem.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    elem.innerHTML = translations[currentLang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(elem => {
+                const key = elem.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) {
+                    elem.setAttribute('placeholder', translations[currentLang][key]);
+                }
+            });
+        });
+    });
+</script>
